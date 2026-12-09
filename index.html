@@ -145,7 +145,7 @@
 <div class="controls">
   <button class="btn primary" id="flip">↻ <span data-i18n="flip">Virar cartão</span></button>
   <button class="btn" id="vcard">⤓ <span data-i18n="save">Salvar contato (.vcf)</span></button>
-  <button class="btn" id="copy">⧉ <span data-i18n="copy">Copiar Linktree</span></button>
+  <button class="btn" id="copy">⧉ <span data-i18n="copy">Copiar link do cartão</span></button>
   <div class="lang" role="group" aria-label="Idioma">
     <button data-lang="pt" class="on">PT</button><button data-lang="en">EN</button>
   </div>
@@ -193,14 +193,14 @@ const I18N = {
       bio:"Biólogo, especialista em Bioinformática e doutor em Bioquímica. Pesquisa a evolução de moléculas e vias metabólicas com abordagens de bioinformática estrutural e filogenia molecular.",
       c1:"Docente · PPg-Bioinfo IMD/UFRN",c2:"PI · BioME",c3:"Pesquisador associado · IMT-RN",
       personal:"Pai de humanos e cachorros. Cientista, ciclista amador, entusiasta de gravel.",
-      flip:"Virar cartão",save:"Salvar contato (.vcf)",copy:"Copiar Linktree",copied:"Link copiado!",saved:"Contato baixado"},
+      flip:"Virar cartão",save:"Salvar contato (.vcf)",copy:"Copiar link do cartão",copied:"Link copiado!",saved:"Contato baixado"},
   en:{hint:"click to flip ↻",deg:"Ph.D. in Biochemistry · Bioinformatician",
       role:"<b>Full Professor</b> · Department of Biochemistry<br>Federal University of Rio Grande do Norte",
       area:"Evolution of molecules and metabolic pathways · Structural bioinformatics · Molecular phylogeny",
       bio:"Biologist, Bioinformatics specialist, Ph.D. in Biochemistry. Researches the evolution of molecules and metabolic pathways using structural bioinformatics and molecular phylogeny approaches.",
       c1:"Faculty · PPg-Bioinfo IMD/UFRN",c2:"PI · BioME",c3:"Associate researcher · IMT-RN",
       personal:"Father of humans and dogs. Scientist, amateur cyclist, gravel enthusiast.",
-      flip:"Flip card",save:"Save contact (.vcf)",copy:"Copy Linktree",copied:"Link copied!",saved:"Contact downloaded"}
+      flip:"Flip card",save:"Save contact (.vcf)",copy:"Copy card link",copied:"Link copied!",saved:"Contact downloaded"}
 };
 let lang='pt';
 function setLang(l){
@@ -231,8 +231,8 @@ if(!reduce && matchMedia('(hover:hover)').matches){
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
 
 document.getElementById('copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText('https://linktr.ee/jpmslima');toast(I18N[lang].copied);}
-  catch{prompt('Linktree:','https://linktr.ee/jpmslima');}
+  try{await navigator.clipboard.writeText('https://jpmslima.github.io');toast(I18N[lang].copied);}
+  catch{prompt('Link:','https://jpmslima.github.io');}
 };
 
 document.getElementById('vcard').onclick=()=>{
