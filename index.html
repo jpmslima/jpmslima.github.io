@@ -29,6 +29,9 @@
     transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);cursor:pointer;
   }
   .card.flipped .inner{transform:rotateY(180deg)}
+  .back{pointer-events:none}
+  .card.flipped .back{pointer-events:auto}
+  .card.flipped .front{pointer-events:none}
   .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .face{
     position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
