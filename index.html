@@ -56,7 +56,8 @@
   .id .role{font-size:clamp(11px,2.2vw,14.5px);margin-top:12px;line-height:1.35;color:#e7ebf5}
   .id .role b{color:#fff}
   .id .area{font-size:clamp(10px,1.9vw,12.5px);margin-top:12px;color:#b9c2da;line-height:1.4;border-left:2px solid var(--clay);padding-left:10px}
-  .id .mail{display:inline-block;margin-top:12px;font-size:clamp(10.5px,2vw,13px);color:#fff;text-decoration:none;font-weight:600;border-bottom:1px dashed rgba(255,255,255,.4)}
+  .id .contacts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+  .id .mail{display:inline-block;font-size:clamp(10.5px,2vw,13px);color:#fff;text-decoration:none;font-weight:600;border-bottom:1px dashed rgba(255,255,255,.4)}
   .id .mail:hover{color:var(--clay-2);border-color:var(--clay-2)}
   .hint{position:absolute;right:16px;top:12px;font-size:11px;color:rgba(255,255,255,.55);z-index:2;letter-spacing:.04em}
   /* BACK */
@@ -67,7 +68,7 @@
   .back p{font-size:clamp(9.5px,1.85vw,12px);line-height:1.45;color:#3a4152}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{font-size:clamp(8.5px,1.6vw,10.5px);padding:3px 8px;border-radius:99px;background:#fff;border:1px solid #e3d8c9;color:var(--navy);font-weight:600}
-  .links{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+  .links{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:auto}
   .links a{
     display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;
     font-size:clamp(8.5px,1.65vw,11px);font-weight:600;color:var(--navy);background:#fff;border:1px solid #e3d8c9;
@@ -117,7 +118,7 @@
           <div class="deg" data-i18n="deg">Ph.D. em Bioquímica · Bioinformata</div>
           <div class="role" data-i18n-html="role"><b>Professor Titular</b> · Departamento de Bioquímica<br>Universidade Federal do Rio Grande do Norte</div>
           <div class="area" data-i18n="area">Evolução de moléculas e vias metabólicas · Bioinformática estrutural · Filogenia molecular</div>
-          <a class="mail" href="mailto:jpmslima@imd.ufrn.br">✉ jpmslima@imd.ufrn.br</a>
+          <div class="contacts"><a class="mail" href="mailto:jpmslima@imd.ufrn.br">✉ jpmslima@imd.ufrn.br</a><a class="mail" href="https://evomol-lab.imd.ufrn.br/" target="_blank" rel="noopener">🌐 evomol-lab.imd.ufrn.br</a></div>
         </div>
         <div class="stripe"></div>
       </section>
@@ -158,11 +159,15 @@ const LINKS = [
   {label:"ORCID",       url:"https://orcid.org/0000-0002-6113-8834", icon:"id"},
   {label:"ResearchGate",url:"https://www.researchgate.net/profile/Joao-Lima-31", icon:"rg"},
   {label:"LinkedIn",    url:"https://www.linkedin.com/in/jo%C3%A3o-paulo-ms-lima-b0667351/", icon:"in"},
-  {label:"UFRN",        url:"https://docente.ufrn.br/201900369630/perfil", icon:"uni", en:"UFRN"},
+  {label:"UFRN",        url:"https://docente.ufrn.br/201900369630/perfil", icon:"uni", },
   {label:"SIGAA",       url:"https://sigaa.ufrn.br/sigaa/public/docente/portal.jsf?siape=1513597", icon:"uni"},
+  {label:"EvoMol-Lab",  url:"https://evomol-lab.imd.ufrn.br/", icon:"lab"},
+  {label:"Tutoriais", en:"Tutorials", url:"https://evomol-lab.imd.ufrn.br/tutorials/", icon:"book"},
   {label:"Linktree",    url:"https://linktr.ee/jpmslima", icon:"link"},
 ];
 const ICONS = {
+  lab:'<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7 15h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+  book:'<path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/>',
   doc:'<path d="M6 2h9l5 5v15H6z M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   id:'<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v10M11 7h3a5 5 0 010 10h-3z" fill="none" stroke="currentColor" stroke-width="2"/>',
@@ -171,11 +176,11 @@ const ICONS = {
   uni:'<path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
 };
-document.querySelector('.mail').addEventListener('click',e=>e.stopPropagation());
+document.querySelectorAll('.mail').forEach(m=>m.addEventListener('click',e=>e.stopPropagation()));
 const nav = document.getElementById('links');
 LINKS.forEach(l=>{
   const a=document.createElement('a');a.href=l.url;a.target='_blank';a.rel='noopener';
-  a.innerHTML=`<svg viewBox="0 0 24 24">${ICONS[l.icon]}</svg>${l.label}`;
+  a.innerHTML=`<svg viewBox="0 0 24 24">${ICONS[l.icon]}</svg><span>${l.label}</span>`;l.el=a.querySelector('span');
   a.addEventListener('click',e=>e.stopPropagation());
   nav.appendChild(a);
 });
@@ -199,6 +204,7 @@ const I18N = {
 let lang='pt';
 function setLang(l){
   lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  LINKS.forEach(k=>{if(k.en)k.el.textContent=l==='en'?k.en:k.label;});
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=I18N[l][e.dataset.i18n]);
   document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=I18N[l][e.dataset.i18nHtml]);
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
